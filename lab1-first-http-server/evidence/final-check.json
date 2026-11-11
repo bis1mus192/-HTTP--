@@ -1,0 +1,62 @@
+{
+  "result": "PASS",
+  "checkedAt": "2026-11-11T11:41:35.708Z",
+  "sourceRestored": true,
+  "requests": [
+    {
+      "url": "http://localhost:3000/",
+      "status": 200,
+      "body": "Добро пожаловать в API товаров!"
+    },
+    {
+      "url": "http://localhost:3000/api/products",
+      "status": 200,
+      "body": "[{\"id\":1,\"name\":\"Клавиатура\",\"price\":2500,\"categoryId\":1},{\"id\":2,\"name\":\"Мышь\",\"price\":1200,\"categoryId\":1},{\"id\":3,\"name\":\"Основы JavaScript\",\"price\":900,\"categoryId\":2}]"
+    },
+    {
+      "url": "http://localhost:3000/api/categories",
+      "status": 200,
+      "body": "[{\"id\":1,\"name\":\"Электроника\"},{\"id\":2,\"name\":\"Книги\"}]"
+    },
+    {
+      "url": "http://localhost:3000/anything-else",
+      "status": 404,
+      "body": "{\"error\":\"Not Found\"}"
+    },
+    {
+      "url": "http://localhost:3001/",
+      "status": 200,
+      "body": "Добро пожаловать на базовый сервер!"
+    },
+    {
+      "url": "http://localhost:3001/api/status",
+      "status": 200,
+      "body": "{\"status\":\"ok\",\"uptime\":117.5234169}"
+    },
+    {
+      "url": "http://localhost:3001/api/info",
+      "status": 200,
+      "body": "{\"author\":\"Student\",\"version\":\"1.0.0\"}"
+    },
+    {
+      "url": "http://localhost:3001/api/users/5",
+      "status": 200,
+      "body": "{\"message\":\"Информация о пользователе\",\"userId\":\"5\"}"
+    },
+    {
+      "url": "http://localhost:3001/api/users/123",
+      "status": 200,
+      "body": "{\"message\":\"Информация о пользователе\",\"userId\":\"123\"}"
+    },
+    {
+      "url": "http://localhost:3001/api/users/ivan",
+      "status": 200,
+      "body": "{\"message\":\"Информация о пользователе\",\"userId\":\"ivan\"}"
+    },
+    {
+      "url": "http://localhost:3001/anything-else",
+      "status": 404,
+      "body": "{\"error\":\"Маршрут не найден\"}"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Индивидуальное задание: npm run dev (порт 3000)
+curl.exe -i http://localhost:3000/
+curl.exe -i http://localhost:3000/api/products
+curl.exe -i http://localhost:3000/api/categories
+curl.exe -i http://localhost:3000/anything-else
+
+# Практический пример: npm run example:dev (порт 3001)
+curl.exe -i http://localhost:3001/
+curl.exe -i http://localhost:3001/api/status
+curl.exe -i http://localhost:3001/api/info
+curl.exe -i http://localhost:3001/api/users/5
+curl.exe -i http://localhost:3001/api/users/123
+curl.exe -i http://localhost:3001/api/users/ivan
+curl.exe -i http://localhost:3001/anything-else
+
+# На Linux/macOS используйте curl вместо curl.exe.

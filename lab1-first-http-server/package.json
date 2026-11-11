@@ -1,0 +1,16 @@
+{
+  "name": "lab1-first-http-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Лабораторная работа 1, вариант 8, средний уровень",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon --watch app.js app.js",
+    "example": "node practical/app.js",
+    "example:dev": "nodemon --watch practical/app.js practical/app.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "express": "^5.1.0" },
+  "devDependencies": { "nodemon": "^3.1.10" }
+}

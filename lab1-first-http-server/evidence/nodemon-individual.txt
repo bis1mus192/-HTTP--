@@ -1,0 +1,3 @@
+[nodemon] restarting due to changes...
+[nodemon] starting `node app.js`
+Сервер запущен на http://localhost:3000

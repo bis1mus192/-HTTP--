@@ -1,0 +1,156 @@
+[
+  {
+    "url": "http://localhost:3000/",
+    "status": 200,
+    "headers": {
+      "connection": "keep-alive",
+      "content-length": "54",
+      "content-type": "text/plain; charset=utf-8",
+      "date": "Wed, 11 Nov 2026 11:37:27 GMT",
+      "etag": "W/\"36-jhbdix0zIf7MLmI0N75o3i6jRm4\"",
+      "keep-alive": "timeout=5",
+      "x-powered-by": "Express"
+    },
+    "body": "Добро пожаловать в API товаров!"
+  },
+  {
+    "url": "http://localhost:3000/api/products",
+    "status": 200,
+    "headers": {
+      "connection": "keep-alive",
+      "content-length": "192",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Wed, 11 Nov 2026 11:37:28 GMT",
+      "etag": "W/\"c0-ZEn5kJ36WbfGrQVnchiAXir+4ZY\"",
+      "keep-alive": "timeout=5",
+      "x-powered-by": "Express"
+    },
+    "body": "[{\"id\":1,\"name\":\"Клавиатура\",\"price\":2500,\"categoryId\":1},{\"id\":2,\"name\":\"Мышь\",\"price\":1200,\"categoryId\":1},{\"id\":3,\"name\":\"Основы JavaScript\",\"price\":900,\"categoryId\":2}]"
+  },
+  {
+    "url": "http://localhost:3000/api/categories",
+    "status": 200,
+    "headers": {
+      "connection": "keep-alive",
+      "content-length": "71",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Wed, 11 Nov 2026 11:37:28 GMT",
+      "etag": "W/\"47-4yEwMHE5X9xuGk0Ivg4RKieESgU\"",
+      "keep-alive": "timeout=5",
+      "x-powered-by": "Express"
+    },
+    "body": "[{\"id\":1,\"name\":\"Электроника\"},{\"id\":2,\"name\":\"Книги\"}]"
+  },
+  {
+    "url": "http://localhost:3000/anything-else",
+    "status": 404,
+    "headers": {
+      "connection": "keep-alive",
+      "content-length": "21",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Wed, 11 Nov 2026 11:37:28 GMT",
+      "etag": "W/\"15-5KajTCx0AJD0xogoSeOjjV2M8K0\"",
+      "keep-alive": "timeout=5",
+      "x-powered-by": "Express"
+    },
+    "body": "{\"error\":\"Not Found\"}"
+  },
+  {
+    "url": "http://localhost:3001/",
+    "status": 200,
+    "headers": {
+      "connection": "keep-alive",
+      "content-length": "65",
+      "content-type": "text/html; charset=utf-8",
+      "date": "Wed, 11 Nov 2026 11:37:28 GMT",
+      "etag": "W/\"41-mdDJVnrSOBt7pwkw9uckv6SzF2A\"",
+      "keep-alive": "timeout=5",
+      "x-powered-by": "Express"
+    },
+    "body": "Добро пожаловать на базовый сервер!"
+  },
+  {
+    "url": "http://localhost:3001/api/status",
+    "status": 200,
+    "headers": {
+      "connection": "keep-alive",
+      "content-length": "35",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Wed, 11 Nov 2026 11:37:28 GMT",
+      "etag": "W/\"23-2+Y8QJ3pPYjA2px8rd3UO2ZGzA4\"",
+      "keep-alive": "timeout=5",
+      "x-powered-by": "Express"
+    },
+    "body": "{\"status\":\"ok\",\"uptime\":23.1709383}"
+  },
+  {
+    "url": "http://localhost:3001/api/info",
+    "status": 200,
+    "headers": {
+      "connection": "keep-alive",
+      "content-length": "38",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Wed, 11 Nov 2026 11:37:29 GMT",
+      "etag": "W/\"26-4JWfLryQDs+8ngseTMRtZhOyDu0\"",
+      "keep-alive": "timeout=5",
+      "x-powered-by": "Express"
+    },
+    "body": "{\"author\":\"Student\",\"version\":\"1.0.0\"}"
+  },
+  {
+    "url": "http://localhost:3001/api/users/5",
+    "status": 200,
+    "headers": {
+      "connection": "keep-alive",
+      "content-length": "75",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Wed, 11 Nov 2026 11:37:29 GMT",
+      "etag": "W/\"4b-EqoNowM/fSBZY/mpa+JWCmVdF+Q\"",
+      "keep-alive": "timeout=5",
+      "x-powered-by": "Express"
+    },
+    "body": "{\"message\":\"Информация о пользователе\",\"userId\":\"5\"}"
+  },
+  {
+    "url": "http://localhost:3001/api/users/123",
+    "status": 200,
+    "headers": {
+      "connection": "keep-alive",
+      "content-length": "77",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Wed, 11 Nov 2026 11:37:29 GMT",
+      "etag": "W/\"4d-m+wbzsBjUOLivCTA1wk+KiYmgGY\"",
+      "keep-alive": "timeout=5",
+      "x-powered-by": "Express"
+    },
+    "body": "{\"message\":\"Информация о пользователе\",\"userId\":\"123\"}"
+  },
+  {
+    "url": "http://localhost:3001/api/users/ivan",
+    "status": 200,
+    "headers": {
+      "connection": "keep-alive",
+      "content-length": "78",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Wed, 11 Nov 2026 11:37:29 GMT",
+      "etag": "W/\"4e-lxzwKXZbQXRlTD9kd33Kaje4NZk\"",
+      "keep-alive": "timeout=5",
+      "x-powered-by": "Express"
+    },
+    "body": "{\"message\":\"Информация о пользователе\",\"userId\":\"ivan\"}"
+  },
+  {
+    "url": "http://localhost:3001/anything-else",
+    "status": 404,
+    "headers": {
+      "connection": "keep-alive",
+      "content-length": "44",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Wed, 11 Nov 2026 11:37:29 GMT",
+      "etag": "W/\"2c-8uCxO3hPaIhoymZaAbu5LXYuuF8\"",
+      "keep-alive": "timeout=5",
+      "x-powered-by": "Express"
+    },
+    "body": "{\"error\":\"Маршрут не найден\"}"
+  }
+]

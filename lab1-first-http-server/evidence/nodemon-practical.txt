@@ -1,0 +1,4 @@
+[2026-11-11T11:39:37.572Z] GET /api/info
+[nodemon] restarting due to changes...
+[nodemon] starting `node practical/app.js`
+Сервер запущен на http://localhost:3001
