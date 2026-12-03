@@ -5,6 +5,7 @@
   "description": "Лабораторная работа 1, вариант 8, средний уровень",
   "main": "app.js",
   "scripts": {
+    "verify": "node scripts/verify.cjs",
     "start": "node app.js",
     "dev": "nodemon --watch app.js app.js",
     "example": "node practical/app.js",
