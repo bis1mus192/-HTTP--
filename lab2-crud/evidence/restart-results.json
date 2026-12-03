@@ -1,0 +1,10 @@
+[
+  {
+    "phase": "before-restart",
+    "count": 4
+  },
+  {
+    "phase": "after-restart",
+    "count": 3
+  }
+]
