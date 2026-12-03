@@ -1,0 +1,1473 @@
+{
+  "info": {
+    "name": "Lab2 CRUD API - вариант 8",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Запускать сверху вниз на свежезапущенных серверах. Сотрудники: средний уровень; товары: практический пример."
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:3000"
+    },
+    {
+      "key": "example_url",
+      "value": "http://127.0.0.1:3001"
+    }
+  ],
+  "item": [
+    {
+      "name": "Employees - вариант 8",
+      "item": [
+        {
+          "name": "GET All Employees",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Три начальные записи', () => pm.expect(data.total).to.eql(3));",
+                  "pm.test('Три записи на странице', () => pm.expect(data.count).to.eql(3));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Employee by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Найдена Анна', () => pm.expect(data.name).to.eql(\"Анна Иванова\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items?search=АННА"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Поиск без учёта регистра', () => pm.expect(data.total).to.eql(1));",
+                  "pm.test('Совпадение по имени', () => pm.expect(data.items[0].id).to.eql(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Sort descending",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items?sort=salary&order=desc"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Зарплаты по убыванию', () => pm.expect(data.items.map(x => x.salary)).to.eql([90000,80000,70000]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Sort ascending",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items?sort=salary&order=asc"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Зарплаты по возрастанию', () => pm.expect(data.items.map(x => x.salary)).to.eql([70000,80000,90000]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Page 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items?page=2&limit=2"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Вторая страница', () => pm.expect(data.items.map(x => x.id)).to.eql([3]));",
+                  "pm.test('Общее число до пагинации', () => pm.expect(data.total).to.eql(3));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Combined query",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items?search=а&sort=salary&order=asc&page=1&limit=1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Фильтр затем сортировка затем страница', () => pm.expect(data.items[0].id).to.eql(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Empty search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items?search=нетсовпадений"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Пустой результат', () => pm.expect(data.items).to.eql([]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Beyond last page",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items?page=99"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Пустая страница', () => pm.expect(data.items).to.eql([]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Create Employee",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/items",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Даниил Рождествин\",\n  \"position\": \"Разработчик\",\n  \"salary\": 85000,\n  \"department\": \"Разработка\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.collectionVariables.set('employee_id', data.id);",
+                  "pm.test('Данные сохранены', () => pm.expect(data.name).to.eql(\"Даниил Рождествин\"));",
+                  "pm.test('Location созданного ресурса', () => pm.expect(pm.response.headers.get('Location')).to.eql('/items/' + data.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Created Employee",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items/{{employee_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Создание подтверждено GET', () => pm.expect(data.salary).to.eql(85000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Replace Employee",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/items/{{employee_id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Даниил Рождествин\",\n  \"position\": \"Старший разработчик\",\n  \"salary\": 100000,\n  \"department\": \"Разработка\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Должность обновлена', () => pm.expect(data.position).to.eql(\"Старший разработчик\"));",
+                  "pm.test('Зарплата обновлена', () => pm.expect(data.salary).to.eql(100000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Repeat replacement",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/items/{{employee_id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Даниил Рождествин\",\n  \"position\": \"Старший разработчик\",\n  \"salary\": 100000,\n  \"department\": \"Разработка\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Идемпотентность PUT', () => pm.expect(data.salary).to.eql(100000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Updated Employee",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items/{{employee_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Обновление подтверждено GET', () => pm.expect(data.salary).to.eql(100000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Missing fields",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/items/{{employee_id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"salary\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Unchanged after invalid PUT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items/{{employee_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Невалидный PUT не изменил запись', () => pm.expect(data.salary).to.eql(100000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Employee",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/items/{{employee_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 204', () => pm.response.to.have.status(204));",
+                  "pm.test('Пустое тело 204', () => pm.expect(pm.response.text()).to.eql(''));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Deleted Employee 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items/{{employee_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Again 404",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/items/{{employee_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Nonexistent 404",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/items/999999",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Даниил Рождествин\",\n  \"position\": \"Старший разработчик\",\n  \"salary\": 100000,\n  \"department\": \"Разработка\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Nonexistent 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Unknown route 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/unknown"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Missing fields 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/items",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Invalid type 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/items",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Даниил Рождествин\",\n  \"position\": \"Разработчик\",\n  \"salary\": \"85000\",\n  \"department\": \"Разработка\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Negative salary 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/items",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Даниил Рождествин\",\n  \"position\": \"Разработчик\",\n  \"salary\": -1,\n  \"department\": \"Разработка\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Blank name 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/items",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"   \",\n  \"position\": \"Разработчик\",\n  \"salary\": 85000,\n  \"department\": \"Разработка\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Null 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/items",
+            "body": {
+              "mode": "raw",
+              "raw": "null",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Array 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/items",
+            "body": {
+              "mode": "raw",
+              "raw": "[]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Client ID 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/items",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Даниил Рождествин\",\n  \"position\": \"Разработчик\",\n  \"salary\": 85000,\n  \"department\": \"Разработка\",\n  \"id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Malformed JSON 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/items",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Invalid page=0",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items?page=0"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Invalid limit=-1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items?limit=-1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Invalid limit=101",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items?limit=101"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Invalid sort=password",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items?sort=password"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Invalid order=wrong",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items?order=wrong"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Invalid page=1.5",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items?page=1.5"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Invalid search=a&search=b",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items?search=a&search=b"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Invalid ID 400",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items/1abc"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Zero salary",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/items",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Даниил Рождествин\",\n  \"position\": \"Разработчик\",\n  \"salary\": 0,\n  \"department\": \"Разработка\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.collectionVariables.set('zero_id', data.id);",
+                  "pm.test('Нулевая зарплата допустима', () => pm.expect(data.salary).to.eql(0));",
+                  "pm.test('ID не переиспользуется', () => pm.expect(data.id).to.be.above(Number(pm.collectionVariables.get('employee_id'))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Employees alias",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/employees/{{zero_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Псевдоним использует общее хранилище', () => pm.expect(data.salary).to.eql(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Zero salary cleanup",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/items/{{zero_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 204', () => pm.response.to.have.status(204));",
+                  "pm.test('Пустое тело 204', () => pm.expect(pm.response.text()).to.eql(''));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Final list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/items"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Исходное количество восстановлено', () => pm.expect(data.total).to.eql(3));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Items - практический пример",
+      "item": [
+        {
+          "name": "Example GET All Items",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{example_url}}/items"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Три товара', () => pm.expect(data.count).to.eql(3));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Example GET Item 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{example_url}}/items/2"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Цена товара 2', () => pm.expect(data.price).to.eql(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Example POST Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{example_url}}/items",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Новый товар\",\n  \"price\": 500,\n  \"quantity\": 7\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.collectionVariables.set('item_id', data.id);",
+                  "pm.test('Товар создан', () => pm.expect(data.quantity).to.eql(7));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Example GET Created",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{example_url}}/items/{{item_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Example PUT Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{example_url}}/items/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Обновлённый товар\",\n  \"price\": 150,\n  \"quantity\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Цена обновлена', () => pm.expect(data.price).to.eql(150));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Example DELETE Item 3",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{example_url}}/items/3"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Удалён товар 3', () => pm.expect(data.deleted.id).to.eql(3));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Example GET Deleted 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{example_url}}/items/3"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Example GET Nonexistent 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{example_url}}/items/999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Example PUT Nonexistent 404",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{example_url}}/items/999",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Example DELETE Nonexistent 404",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{example_url}}/items/999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Example POST Invalid 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{example_url}}/items",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Example Unknown route 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{example_url}}/unknown"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('JSON Content-Type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "var data = pm.response.json();",
+                  "pm.test('Описание ошибки', () => pm.expect(data.error).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
