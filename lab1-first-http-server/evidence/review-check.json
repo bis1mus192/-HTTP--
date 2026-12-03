@@ -1,0 +1,84 @@
+{
+  "result": "PASS",
+  "checkedAt": "2026-12-03T08:47:14.131Z",
+  "node": "v24.22.3",
+  "results": [
+    {
+      "url": "http://127.0.0.1:31980/",
+      "status": 200,
+      "body": "Добро пожаловать в API товаров!"
+    },
+    {
+      "url": "http://127.0.0.1:31980/api/products",
+      "status": 200,
+      "body": "[{\"id\":1,\"name\":\"Клавиатура\",\"price\":2500,\"categoryId\":1},{\"id\":2,\"name\":\"Мышь\",\"price\":1200,\"categoryId\":1},{\"id\":3,\"name\":\"Основы JavaScript\",\"price\":900,\"categoryId\":2}]"
+    },
+    {
+      "url": "http://127.0.0.1:31980/api/categories",
+      "status": 200,
+      "body": "[{\"id\":1,\"name\":\"Электроника\"},{\"id\":2,\"name\":\"Книги\"}]"
+    },
+    {
+      "url": "http://127.0.0.1:31980/anything-else",
+      "status": 404,
+      "body": "{\"error\":\"Not Found\"}"
+    },
+    {
+      "url": "http://127.0.0.1:31980/api/products/1",
+      "status": 404,
+      "body": "{\"error\":\"Not Found\"}"
+    },
+    {
+      "url": "http://127.0.0.1:31980/api/status",
+      "status": 404,
+      "body": "{\"error\":\"Not Found\"}"
+    },
+    {
+      "source": "app.js",
+      "automaticRestart": "PASS",
+      "restored": true,
+      "log": "[nodemon] 3.1.14\n[nodemon] to restart at any time, enter `rs`\n[nodemon] watching path(s): .verify-KVOltd\\server-0.js\n[nodemon] watching extensions: js,mjs,cjs,json\n[nodemon] starting `node C:\\Users\\Пользователь\\Documents\\ChatGPT\\Бэкенд\\lab1-first-http-server\\.tools\\clean-check\\.verify-KVOltd\\server-0.js`\nСервер запущен на http://localhost:31980\n[nodemon] restarting due to changes...\n[nodemon] starting `node C:\\Users\\Пользователь\\Documents\\ChatGPT\\Бэкенд\\lab1-first-http-server\\.tools\\clean-check\\.verify-KVOltd\\server-0.js`\nСервер запущен на http://localhost:31980\n[nodemon] restarting due to changes...\n[nodemon] starting `node C:\\Users\\Пользователь\\Documents\\ChatGPT\\Бэкенд\\lab1-first-http-server\\.tools\\clean-check\\.verify-KVOltd\\server-0.js`\nСервер запущен на http://localhost:31980\n"
+    },
+    {
+      "url": "http://127.0.0.1:31981/",
+      "status": 200,
+      "body": "Добро пожаловать на базовый сервер!"
+    },
+    {
+      "url": "http://127.0.0.1:31981/api/status",
+      "status": 200,
+      "body": "{\"status\":\"ok\",\"uptime\":0.6487275}"
+    },
+    {
+      "url": "http://127.0.0.1:31981/api/info",
+      "status": 200,
+      "body": "{\"author\":\"Student\",\"version\":\"1.0.0\"}"
+    },
+    {
+      "url": "http://127.0.0.1:31981/api/users/5",
+      "status": 200,
+      "body": "{\"message\":\"Информация о пользователе\",\"userId\":\"5\"}"
+    },
+    {
+      "url": "http://127.0.0.1:31981/api/users/123",
+      "status": 200,
+      "body": "{\"message\":\"Информация о пользователе\",\"userId\":\"123\"}"
+    },
+    {
+      "url": "http://127.0.0.1:31981/api/users/ivan",
+      "status": 200,
+      "body": "{\"message\":\"Информация о пользователе\",\"userId\":\"ivan\"}"
+    },
+    {
+      "url": "http://127.0.0.1:31981/anything-else",
+      "status": 404,
+      "body": "{\"error\":\"Маршрут не найден\"}"
+    },
+    {
+      "source": "practical/app.js",
+      "automaticRestart": "PASS",
+      "restored": true,
+      "log": "[nodemon] 3.1.14\n[nodemon] to restart at any time, enter `rs`\n[nodemon] watching path(s): .verify-KVOltd\\server-1.js\n[nodemon] watching extensions: js,mjs,cjs,json\n[nodemon] starting `node C:\\Users\\Пользователь\\Documents\\ChatGPT\\Бэкенд\\lab1-first-http-server\\.tools\\clean-check\\.verify-KVOltd\\server-1.js`\nСервер запущен на http://localhost:31981\n[2026-12-03T08:47:12.972Z] GET /\n[2026-12-03T08:47:12.991Z] GET /\n[2026-12-03T08:47:12.995Z] GET /api/status\n[2026-12-03T08:47:13.002Z] GET /api/info\n[2026-12-03T08:47:13.013Z] GET /api/users/5\n[2026-12-03T08:47:13.019Z] GET /api/users/123\n[2026-12-03T08:47:13.023Z] GET /api/users/ivan\n[2026-12-03T08:47:13.026Z] GET /anything-else\n[2026-12-03T08:47:13.034Z] GET /\n[nodemon] restarting due to changes...\n[nodemon] starting `node C:\\Users\\Пользователь\\Documents\\ChatGPT\\Бэкенд\\lab1-first-http-server\\.tools\\clean-check\\.verify-KVOltd\\server-1.js`\nСервер запущен на http://localhost:31981\n[2026-12-03T08:47:13.670Z] GET /\n[2026-12-03T08:47:13.687Z] GET /\n[nodemon] restarting due to changes...\n[nodemon] starting `node C:\\Users\\Пользователь\\Documents\\ChatGPT\\Бэкенд\\lab1-first-http-server\\.tools\\clean-check\\.verify-KVOltd\\server-1.js`\nСервер запущен на http://localhost:31981\n[2026-12-03T08:47:14.122Z] GET /\n"
+    }
+  ]
+}
