@@ -1,0 +1,706 @@
+[
+  {
+    "name": "GET All Employees",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items",
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"count\":3,\"total\":3,\"page\":1,\"limit\":10,\"items\":[{\"id\":1,\"name\":\"Анна Иванова\",\"position\":\"Разработчик\",\"salary\":90000,\"department\":\"Разработка\"},{\"id\":2,\"name\":\"Иван Петров\",\"position\":\"Тестировщик\",\"salary\":70000,\"department\":\"Качество\"},{\"id\":3,\"name\":\"Мария Соколова\",\"position\":\"Аналитик\",\"salary\":80000,\"department\":\"Аналитика\"}]}",
+    "expectedStatus": 200,
+    "screenshot": "01.png"
+  },
+  {
+    "name": "GET Employee by ID",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items/1",
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"id\":1,\"name\":\"Анна Иванова\",\"position\":\"Разработчик\",\"salary\":90000,\"department\":\"Разработка\"}",
+    "expectedStatus": 200,
+    "screenshot": "02.png"
+  },
+  {
+    "name": "GET Search",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items?search=АННА",
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"count\":1,\"total\":1,\"page\":1,\"limit\":10,\"items\":[{\"id\":1,\"name\":\"Анна Иванова\",\"position\":\"Разработчик\",\"salary\":90000,\"department\":\"Разработка\"}]}",
+    "expectedStatus": 200,
+    "screenshot": "03.png"
+  },
+  {
+    "name": "GET Sort descending",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items?sort=salary&order=desc",
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"count\":3,\"total\":3,\"page\":1,\"limit\":10,\"items\":[{\"id\":1,\"name\":\"Анна Иванова\",\"position\":\"Разработчик\",\"salary\":90000,\"department\":\"Разработка\"},{\"id\":3,\"name\":\"Мария Соколова\",\"position\":\"Аналитик\",\"salary\":80000,\"department\":\"Аналитика\"},{\"id\":2,\"name\":\"Иван Петров\",\"position\":\"Тестировщик\",\"salary\":70000,\"department\":\"Качество\"}]}",
+    "expectedStatus": 200,
+    "screenshot": "04.png"
+  },
+  {
+    "name": "GET Sort ascending",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items?sort=salary&order=asc",
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"count\":3,\"total\":3,\"page\":1,\"limit\":10,\"items\":[{\"id\":2,\"name\":\"Иван Петров\",\"position\":\"Тестировщик\",\"salary\":70000,\"department\":\"Качество\"},{\"id\":3,\"name\":\"Мария Соколова\",\"position\":\"Аналитик\",\"salary\":80000,\"department\":\"Аналитика\"},{\"id\":1,\"name\":\"Анна Иванова\",\"position\":\"Разработчик\",\"salary\":90000,\"department\":\"Разработка\"}]}",
+    "expectedStatus": 200,
+    "screenshot": "05.png"
+  },
+  {
+    "name": "GET Page 2",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items?page=2&limit=2",
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"count\":1,\"total\":3,\"page\":2,\"limit\":2,\"items\":[{\"id\":3,\"name\":\"Мария Соколова\",\"position\":\"Аналитик\",\"salary\":80000,\"department\":\"Аналитика\"}]}",
+    "expectedStatus": 200,
+    "screenshot": "06.png"
+  },
+  {
+    "name": "GET Combined query",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items?search=а&sort=salary&order=asc&page=1&limit=1",
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"count\":1,\"total\":3,\"page\":1,\"limit\":1,\"items\":[{\"id\":2,\"name\":\"Иван Петров\",\"position\":\"Тестировщик\",\"salary\":70000,\"department\":\"Качество\"}]}",
+    "expectedStatus": 200,
+    "screenshot": "07.png"
+  },
+  {
+    "name": "GET Empty search",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items?search=нетсовпадений",
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"count\":0,\"total\":0,\"page\":1,\"limit\":10,\"items\":[]}",
+    "expectedStatus": 200,
+    "screenshot": "08.png"
+  },
+  {
+    "name": "GET Beyond last page",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items?page=99",
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"count\":0,\"total\":3,\"page\":99,\"limit\":10,\"items\":[]}",
+    "expectedStatus": 200,
+    "screenshot": "09.png"
+  },
+  {
+    "name": "POST Create Employee",
+    "method": "POST",
+    "url": "http://127.0.0.1:51603/items",
+    "body": "{\"id\":4,\"name\":\"Даниил Рождествин\",\"position\":\"Разработчик\",\"salary\":85000,\"department\":\"Разработка\"}",
+    "status": 201,
+    "statusText": "Created",
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "location": "/items/4"
+    },
+    "expectedStatus": 201,
+    "screenshot": "10.png"
+  },
+  {
+    "name": "GET Created Employee",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items/4",
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"id\":4,\"name\":\"Даниил Рождествин\",\"position\":\"Разработчик\",\"salary\":85000,\"department\":\"Разработка\"}",
+    "expectedStatus": 200,
+    "screenshot": "11.png"
+  },
+  {
+    "name": "PUT Replace Employee",
+    "method": "PUT",
+    "url": "http://127.0.0.1:51603/items/4",
+    "body": "{\"id\":4,\"name\":\"Даниил Рождествин\",\"position\":\"Старший разработчик\",\"salary\":100000,\"department\":\"Разработка\"}",
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "expectedStatus": 200,
+    "screenshot": "12.png"
+  },
+  {
+    "name": "PUT Repeat replacement",
+    "method": "PUT",
+    "url": "http://127.0.0.1:51603/items/4",
+    "body": "{\"id\":4,\"name\":\"Даниил Рождествин\",\"position\":\"Старший разработчик\",\"salary\":100000,\"department\":\"Разработка\"}",
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "expectedStatus": 200,
+    "screenshot": "13.png"
+  },
+  {
+    "name": "GET Updated Employee",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items/4",
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"id\":4,\"name\":\"Даниил Рождествин\",\"position\":\"Старший разработчик\",\"salary\":100000,\"department\":\"Разработка\"}",
+    "expectedStatus": 200,
+    "screenshot": "14.png"
+  },
+  {
+    "name": "PUT Missing fields",
+    "method": "PUT",
+    "url": "http://127.0.0.1:51603/items/4",
+    "body": "{\"error\":\"Поле name: обязательная непустая строка длиной до 100 символов\"}",
+    "status": 400,
+    "statusText": "Bad Request",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "expectedStatus": 400,
+    "screenshot": "15.png"
+  },
+  {
+    "name": "GET Unchanged after invalid PUT",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items/4",
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"id\":4,\"name\":\"Даниил Рождествин\",\"position\":\"Старший разработчик\",\"salary\":100000,\"department\":\"Разработка\"}",
+    "expectedStatus": 200,
+    "screenshot": "16.png"
+  },
+  {
+    "name": "DELETE Employee",
+    "method": "DELETE",
+    "url": "http://127.0.0.1:51603/items/4",
+    "status": 204,
+    "statusText": "No Content",
+    "headers": {
+      "content-type": "(отсутствует)"
+    },
+    "body": "",
+    "expectedStatus": 204,
+    "screenshot": "17.png"
+  },
+  {
+    "name": "GET Deleted Employee 404",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items/4",
+    "status": 404,
+    "statusText": "Not Found",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"error\":\"Сотрудник не найден\"}",
+    "expectedStatus": 404,
+    "screenshot": "18.png"
+  },
+  {
+    "name": "DELETE Again 404",
+    "method": "DELETE",
+    "url": "http://127.0.0.1:51603/items/4",
+    "status": 404,
+    "statusText": "Not Found",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"error\":\"Сотрудник не найден\"}",
+    "expectedStatus": 404,
+    "screenshot": "19.png"
+  },
+  {
+    "name": "PUT Nonexistent 404",
+    "method": "PUT",
+    "url": "http://127.0.0.1:51603/items/999999",
+    "body": "{\"error\":\"Сотрудник не найден\"}",
+    "status": 404,
+    "statusText": "Not Found",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "expectedStatus": 404,
+    "screenshot": "20.png"
+  },
+  {
+    "name": "GET Nonexistent 404",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items/999999",
+    "status": 404,
+    "statusText": "Not Found",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"error\":\"Сотрудник не найден\"}",
+    "expectedStatus": 404,
+    "screenshot": "21.png"
+  },
+  {
+    "name": "GET Unknown route 404",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/unknown",
+    "status": 404,
+    "statusText": "Not Found",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"error\":\"Маршрут не найден\"}",
+    "expectedStatus": 404,
+    "screenshot": "22.png"
+  },
+  {
+    "name": "POST Missing fields 400",
+    "method": "POST",
+    "url": "http://127.0.0.1:51603/items",
+    "body": "{\"error\":\"Поле name: обязательная непустая строка длиной до 100 символов\"}",
+    "status": 400,
+    "statusText": "Bad Request",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "expectedStatus": 400,
+    "screenshot": "23.png"
+  },
+  {
+    "name": "POST Invalid type 400",
+    "method": "POST",
+    "url": "http://127.0.0.1:51603/items",
+    "body": "{\"error\":\"Поле salary: обязательное число от 0 до 1000000000\"}",
+    "status": 400,
+    "statusText": "Bad Request",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "expectedStatus": 400,
+    "screenshot": "24.png"
+  },
+  {
+    "name": "POST Negative salary 400",
+    "method": "POST",
+    "url": "http://127.0.0.1:51603/items",
+    "body": "{\"error\":\"Поле salary: обязательное число от 0 до 1000000000\"}",
+    "status": 400,
+    "statusText": "Bad Request",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "expectedStatus": 400,
+    "screenshot": "25.png"
+  },
+  {
+    "name": "POST Blank name 400",
+    "method": "POST",
+    "url": "http://127.0.0.1:51603/items",
+    "body": "{\"error\":\"Поле name: обязательная непустая строка длиной до 100 символов\"}",
+    "status": 400,
+    "statusText": "Bad Request",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "expectedStatus": 400,
+    "screenshot": "26.png"
+  },
+  {
+    "name": "POST Null 400",
+    "method": "POST",
+    "url": "http://127.0.0.1:51603/items",
+    "body": "{\"error\":\"Некорректный JSON\"}",
+    "status": 400,
+    "statusText": "Bad Request",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "expectedStatus": 400,
+    "screenshot": "27.png"
+  },
+  {
+    "name": "POST Array 400",
+    "method": "POST",
+    "url": "http://127.0.0.1:51603/items",
+    "body": "{\"error\":\"Тело должно быть JSON-объектом\"}",
+    "status": 400,
+    "statusText": "Bad Request",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "expectedStatus": 400,
+    "screenshot": "28.png"
+  },
+  {
+    "name": "POST Client ID 400",
+    "method": "POST",
+    "url": "http://127.0.0.1:51603/items",
+    "body": "{\"error\":\"Разрешены только name, position, salary, department\"}",
+    "status": 400,
+    "statusText": "Bad Request",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "expectedStatus": 400,
+    "screenshot": "29.png"
+  },
+  {
+    "name": "POST Malformed JSON 400",
+    "method": "POST",
+    "url": "http://127.0.0.1:51603/items",
+    "body": "{\"error\":\"Некорректный JSON\"}",
+    "status": 400,
+    "statusText": "Bad Request",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "expectedStatus": 400,
+    "screenshot": "30.png"
+  },
+  {
+    "name": "GET Invalid page=0",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items?page=0",
+    "status": 400,
+    "statusText": "Bad Request",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"error\":\"page и limit - положительные целые числа; limit не больше 100\"}",
+    "expectedStatus": 400,
+    "screenshot": "31.png"
+  },
+  {
+    "name": "GET Invalid limit=-1",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items?limit=-1",
+    "status": 400,
+    "statusText": "Bad Request",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"error\":\"page и limit - положительные целые числа; limit не больше 100\"}",
+    "expectedStatus": 400,
+    "screenshot": "32.png"
+  },
+  {
+    "name": "GET Invalid limit=101",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items?limit=101",
+    "status": 400,
+    "statusText": "Bad Request",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"error\":\"page и limit - положительные целые числа; limit не больше 100\"}",
+    "expectedStatus": 400,
+    "screenshot": "33.png"
+  },
+  {
+    "name": "GET Invalid sort=password",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items?sort=password",
+    "status": 400,
+    "statusText": "Bad Request",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"error\":\"Недопустимое поле сортировки или порядок\"}",
+    "expectedStatus": 400,
+    "screenshot": "34.png"
+  },
+  {
+    "name": "GET Invalid order=wrong",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items?order=wrong",
+    "status": 400,
+    "statusText": "Bad Request",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"error\":\"Недопустимое поле сортировки или порядок\"}",
+    "expectedStatus": 400,
+    "screenshot": "35.png"
+  },
+  {
+    "name": "GET Invalid page=1.5",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items?page=1.5",
+    "status": 400,
+    "statusText": "Bad Request",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"error\":\"page и limit - положительные целые числа; limit не больше 100\"}",
+    "expectedStatus": 400,
+    "screenshot": "36.png"
+  },
+  {
+    "name": "GET Invalid search=a&search=b",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items?search=a&search=b",
+    "status": 400,
+    "statusText": "Bad Request",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"error\":\"Параметры должны быть одиночными строками\"}",
+    "expectedStatus": 400,
+    "screenshot": "37.png"
+  },
+  {
+    "name": "GET Invalid ID 400",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items/1abc",
+    "status": 400,
+    "statusText": "Bad Request",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"error\":\"ID должен быть положительным целым числом\"}",
+    "expectedStatus": 400,
+    "screenshot": "38.png"
+  },
+  {
+    "name": "POST Zero salary",
+    "method": "POST",
+    "url": "http://127.0.0.1:51603/items",
+    "body": "{\"id\":5,\"name\":\"Даниил Рождествин\",\"position\":\"Разработчик\",\"salary\":0,\"department\":\"Разработка\"}",
+    "status": 201,
+    "statusText": "Created",
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "location": "/items/5"
+    },
+    "expectedStatus": 201,
+    "screenshot": "39.png"
+  },
+  {
+    "name": "GET Employees alias",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/employees/5",
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"id\":5,\"name\":\"Даниил Рождествин\",\"position\":\"Разработчик\",\"salary\":0,\"department\":\"Разработка\"}",
+    "expectedStatus": 200,
+    "screenshot": "40.png"
+  },
+  {
+    "name": "DELETE Zero salary cleanup",
+    "method": "DELETE",
+    "url": "http://127.0.0.1:51603/items/5",
+    "status": 204,
+    "statusText": "No Content",
+    "headers": {
+      "content-type": "(отсутствует)"
+    },
+    "body": "",
+    "expectedStatus": 204,
+    "screenshot": "41.png"
+  },
+  {
+    "name": "GET Final list",
+    "method": "GET",
+    "url": "http://127.0.0.1:51603/items",
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"count\":3,\"total\":3,\"page\":1,\"limit\":10,\"items\":[{\"id\":1,\"name\":\"Анна Иванова\",\"position\":\"Разработчик\",\"salary\":90000,\"department\":\"Разработка\"},{\"id\":2,\"name\":\"Иван Петров\",\"position\":\"Тестировщик\",\"salary\":70000,\"department\":\"Качество\"},{\"id\":3,\"name\":\"Мария Соколова\",\"position\":\"Аналитик\",\"salary\":80000,\"department\":\"Аналитика\"}]}",
+    "expectedStatus": 200,
+    "screenshot": "42.png"
+  },
+  {
+    "name": "Example GET All Items",
+    "method": "GET",
+    "url": "http://127.0.0.1:51604/items",
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"count\":3,\"items\":[{\"id\":1,\"name\":\"Товар 1\",\"price\":100,\"quantity\":5},{\"id\":2,\"name\":\"Товар 2\",\"price\":200,\"quantity\":3},{\"id\":3,\"name\":\"Товар 3\",\"price\":300,\"quantity\":10}]}",
+    "expectedStatus": 200,
+    "screenshot": "43.png"
+  },
+  {
+    "name": "Example GET Item 2",
+    "method": "GET",
+    "url": "http://127.0.0.1:51604/items/2",
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"id\":2,\"name\":\"Товар 2\",\"price\":200,\"quantity\":3}",
+    "expectedStatus": 200,
+    "screenshot": "44.png"
+  },
+  {
+    "name": "Example POST Create",
+    "method": "POST",
+    "url": "http://127.0.0.1:51604/items",
+    "body": "{\"id\":4,\"name\":\"Новый товар\",\"price\":500,\"quantity\":7}",
+    "status": 201,
+    "statusText": "Created",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "expectedStatus": 201,
+    "screenshot": "45.png"
+  },
+  {
+    "name": "Example GET Created",
+    "method": "GET",
+    "url": "http://127.0.0.1:51604/items/4",
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"id\":4,\"name\":\"Новый товар\",\"price\":500,\"quantity\":7}",
+    "expectedStatus": 200,
+    "screenshot": "46.png"
+  },
+  {
+    "name": "Example PUT Update",
+    "method": "PUT",
+    "url": "http://127.0.0.1:51604/items/1",
+    "body": "{\"id\":1,\"name\":\"Обновлённый товар\",\"price\":150,\"quantity\":20}",
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "expectedStatus": 200,
+    "screenshot": "47.png"
+  },
+  {
+    "name": "Example DELETE Item 3",
+    "method": "DELETE",
+    "url": "http://127.0.0.1:51604/items/3",
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"message\":\"Элемент удалён\",\"deleted\":{\"id\":3,\"name\":\"Товар 3\",\"price\":300,\"quantity\":10}}",
+    "expectedStatus": 200,
+    "screenshot": "48.png"
+  },
+  {
+    "name": "Example GET Deleted 404",
+    "method": "GET",
+    "url": "http://127.0.0.1:51604/items/3",
+    "status": 404,
+    "statusText": "Not Found",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"error\":\"Элемент не найден\"}",
+    "expectedStatus": 404,
+    "screenshot": "49.png"
+  },
+  {
+    "name": "Example GET Nonexistent 404",
+    "method": "GET",
+    "url": "http://127.0.0.1:51604/items/999",
+    "status": 404,
+    "statusText": "Not Found",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"error\":\"Элемент не найден\"}",
+    "expectedStatus": 404,
+    "screenshot": "50.png"
+  },
+  {
+    "name": "Example PUT Nonexistent 404",
+    "method": "PUT",
+    "url": "http://127.0.0.1:51604/items/999",
+    "body": "{\"error\":\"Элемент не найден\"}",
+    "status": 404,
+    "statusText": "Not Found",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "expectedStatus": 404,
+    "screenshot": "51.png"
+  },
+  {
+    "name": "Example DELETE Nonexistent 404",
+    "method": "DELETE",
+    "url": "http://127.0.0.1:51604/items/999",
+    "status": 404,
+    "statusText": "Not Found",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"error\":\"Элемент не найден\"}",
+    "expectedStatus": 404,
+    "screenshot": "52.png"
+  },
+  {
+    "name": "Example POST Invalid 400",
+    "method": "POST",
+    "url": "http://127.0.0.1:51604/items",
+    "body": "{\"error\":\"Поля name и price обязательны\"}",
+    "status": 400,
+    "statusText": "Bad Request",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "expectedStatus": 400,
+    "screenshot": "53.png"
+  },
+  {
+    "name": "Example Unknown route 404",
+    "method": "GET",
+    "url": "http://127.0.0.1:51604/unknown",
+    "status": 404,
+    "statusText": "Not Found",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "{\"error\":\"Маршрут не найден\"}",
+    "expectedStatus": 404,
+    "screenshot": "54.png"
+  }
+]

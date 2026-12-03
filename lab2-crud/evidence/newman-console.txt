@@ -1,0 +1,354 @@
+(node:14252) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Lab2 CRUD API - вариант 8
+
+□ Employees - вариант 8
+└ GET All Employees
+  GET http://127.0.0.1:49216/items [200 OK, 665B, 87ms]
+  √  HTTP 200
+  √  JSON Content-Type
+  √  Три начальные записи
+  √  Три записи на странице
+
+└ GET Employee by ID
+  GET http://127.0.0.1:49216/items/1 [200 OK, 364B, 10ms]
+  √  HTTP 200
+  √  JSON Content-Type
+  √  Найдена Анна
+
+└ GET Search
+  GET http://127.0.0.1:49216/items?search=АННА [200 OK, 416B, 13ms]
+  √  HTTP 200
+  √  JSON Content-Type
+  √  Поиск без учёта регистра
+  √  Совпадение по имени
+
+└ GET Sort descending
+  GET http://127.0.0.1:49216/items?sort=salary&order=desc [200 OK, 665B, 8ms]
+  √  HTTP 200
+  √  JSON Content-Type
+  √  Зарплаты по убыванию
+
+└ GET Sort ascending
+  GET http://127.0.0.1:49216/items?sort=salary&order=asc [200 OK, 665B, 8ms]
+  √  HTTP 200
+  √  JSON Content-Type
+  √  Зарплаты по возрастанию
+
+└ GET Page 2
+  GET http://127.0.0.1:49216/items?page=2&limit=2 [200 OK, 411B, 5ms]
+  √  HTTP 200
+  √  JSON Content-Type
+  √  Вторая страница
+  √  Общее число до пагинации
+
+└ GET Combined query
+  GET http://127.0.0.1:49216/items?search=а&sort=salary&order=asc&page=1&limit=1 [200 OK, 409B, 4ms]
+  √  HTTP 200
+  √  JSON Content-Type
+  √  Фильтр затем сортировка затем страница
+
+└ GET Empty search
+  GET http://127.0.0.1:49216/items?search=нетсовпадений [200 OK, 287B, 4ms]
+  √  HTTP 200
+  √  JSON Content-Type
+  √  Пустой результат
+
+└ GET Beyond last page
+  GET http://127.0.0.1:49216/items?page=99 [200 OK, 288B, 11ms]
+  √  HTTP 200
+  √  JSON Content-Type
+  √  Пустая страница
+
+└ POST Create Employee
+  POST http://127.0.0.1:49216/items [201 Created, 399B, 28ms]
+  √  HTTP 201
+  √  JSON Content-Type
+  √  Данные сохранены
+  √  Location созданного ресурса
+
+└ GET Created Employee
+  GET http://127.0.0.1:49216/items/4 [200 OK, 374B, 6ms]
+  √  HTTP 200
+  √  JSON Content-Type
+  √  Создание подтверждено GET
+
+└ PUT Replace Employee
+  PUT http://127.0.0.1:49216/items/4 [200 OK, 390B, 4ms]
+  √  HTTP 200
+  √  JSON Content-Type
+  √  Должность обновлена
+  √  Зарплата обновлена
+
+└ PUT Repeat replacement
+  PUT http://127.0.0.1:49216/items/4 [200 OK, 390B, 3ms]
+  √  HTTP 200
+  √  JSON Content-Type
+  √  Идемпотентность PUT
+
+└ GET Updated Employee
+  GET http://127.0.0.1:49216/items/4 [200 OK, 390B, 8ms]
+  √  HTTP 200
+  √  JSON Content-Type
+  √  Обновление подтверждено GET
+
+└ PUT Missing fields
+  PUT http://127.0.0.1:49216/items/4 [400 Bad Request, 365B, 6ms]
+  √  HTTP 400
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ GET Unchanged after invalid PUT
+  GET http://127.0.0.1:49216/items/4 [200 OK, 390B, 5ms]
+  √  HTTP 200
+  √  JSON Content-Type
+  √  Невалидный PUT не изменил запись
+
+└ DELETE Employee
+  DELETE http://127.0.0.1:49216/items/4 [204 No Content, 134B, 5ms]
+  √  HTTP 204
+  √  Пустое тело 204
+
+└ GET Deleted Employee 404
+  GET http://127.0.0.1:49216/items/4 [404 Not Found, 290B, 2ms]
+  √  HTTP 404
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ DELETE Again 404
+  DELETE http://127.0.0.1:49216/items/4 [404 Not Found, 290B, 4ms]
+  √  HTTP 404
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ PUT Nonexistent 404
+  PUT http://127.0.0.1:49216/items/999999 [404 Not Found, 290B, 5ms]
+  √  HTTP 404
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ GET Nonexistent 404
+  GET http://127.0.0.1:49216/items/999999 [404 Not Found, 290B, 6ms]
+  √  HTTP 404
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ GET Unknown route 404
+  GET http://127.0.0.1:49216/unknown [404 Not Found, 286B, 5ms]
+  √  HTTP 404
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ POST Missing fields 400
+  POST http://127.0.0.1:49216/items [400 Bad Request, 365B, 4ms]
+  √  HTTP 400
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ POST Invalid type 400
+  POST http://127.0.0.1:49216/items [400 Bad Request, 331B, 7ms]
+  √  HTTP 400
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ POST Negative salary 400
+  POST http://127.0.0.1:49216/items [400 Bad Request, 331B, 5ms]
+  √  HTTP 400
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ POST Blank name 400
+  POST http://127.0.0.1:49216/items [400 Bad Request, 365B, 5ms]
+  √  HTTP 400
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ POST Null 400
+  POST http://127.0.0.1:49216/items [400 Bad Request, 285B, 9ms]
+  √  HTTP 400
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ POST Array 400
+  POST http://127.0.0.1:49216/items [400 Bad Request, 308B, 6ms]
+  √  HTTP 400
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ POST Client ID 400
+  POST http://127.0.0.1:49216/items [400 Bad Request, 322B, 4ms]
+  √  HTTP 400
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ POST Malformed JSON 400
+  POST http://127.0.0.1:49216/items [400 Bad Request, 285B, 5ms]
+  √  HTTP 400
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ GET Invalid page=0
+  GET http://127.0.0.1:49216/items?page=0 [400 Bad Request, 350B, 5ms]
+  √  HTTP 400
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ GET Invalid limit=-1
+  GET http://127.0.0.1:49216/items?limit=-1 [400 Bad Request, 350B, 5ms]
+  √  HTTP 400
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ GET Invalid limit=101
+  GET http://127.0.0.1:49216/items?limit=101 [400 Bad Request, 350B, 4ms]
+  √  HTTP 400
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ GET Invalid sort=password
+  GET http://127.0.0.1:49216/items?sort=password [400 Bad Request, 332B, 5ms]
+  √  HTTP 400
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ GET Invalid order=wrong
+  GET http://127.0.0.1:49216/items?order=wrong [400 Bad Request, 332B, 3ms]
+  √  HTTP 400
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ GET Invalid page=1.5
+  GET http://127.0.0.1:49216/items?page=1.5 [400 Bad Request, 350B, 9ms]
+  √  HTTP 400
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ GET Invalid search=a&search=b
+  GET http://127.0.0.1:49216/items?search=a&search=b [400 Bad Request, 334B, 2ms]
+  √  HTTP 400
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ GET Invalid ID 400
+  GET http://127.0.0.1:49216/items/1abc [400 Bad Request, 331B, 4ms]
+  √  HTTP 400
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ POST Zero salary
+  POST http://127.0.0.1:49216/items [201 Created, 395B, 3ms]
+  √  HTTP 201
+  √  JSON Content-Type
+  √  Нулевая зарплата допустима
+  √  ID не переиспользуется
+
+└ GET Employees alias
+  GET http://127.0.0.1:49216/employees/5 [200 OK, 370B, 6ms]
+  √  HTTP 200
+  √  JSON Content-Type
+  √  Псевдоним использует общее хранилище
+
+└ DELETE Zero salary cleanup
+  DELETE http://127.0.0.1:49216/items/5 [204 No Content, 134B, 4ms]
+  √  HTTP 204
+  √  Пустое тело 204
+
+└ GET Final list
+  GET http://127.0.0.1:49216/items [200 OK, 665B, 4ms]
+  √  HTTP 200
+  √  JSON Content-Type
+  √  Исходное количество восстановлено
+
+□ Items - практический пример
+└ Example GET All Items
+  GET http://127.0.0.1:49217/items [200 OK, 426B, 7ms]
+  √  HTTP 200
+  √  JSON Content-Type
+  √  Три товара
+
+└ Example GET Item 2
+  GET http://127.0.0.1:49217/items/2 [200 OK, 290B, 4ms]
+  √  HTTP 200
+  √  JSON Content-Type
+  √  Цена товара 2
+
+└ Example POST Create
+  POST http://127.0.0.1:49217/items [201 Created, 304B, 7ms]
+  √  HTTP 201
+  √  JSON Content-Type
+  √  Товар создан
+
+└ Example GET Created
+  GET http://127.0.0.1:49217/items/4 [200 OK, 299B, 6ms]
+  √  HTTP 200
+  √  JSON Content-Type
+
+└ Example PUT Update
+  PUT http://127.0.0.1:49217/items/1 [200 OK, 312B, 4ms]
+  √  HTTP 200
+  √  JSON Content-Type
+  √  Цена обновлена
+
+└ Example DELETE Item 3
+  DELETE http://127.0.0.1:49217/items/3 [200 OK, 344B, 6ms]
+  √  HTTP 200
+  √  JSON Content-Type
+  √  Удалён товар 3
+
+└ Example GET Deleted 404
+  GET http://127.0.0.1:49217/items/3 [404 Not Found, 286B, 4ms]
+  √  HTTP 404
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ Example GET Nonexistent 404
+  GET http://127.0.0.1:49217/items/999 [404 Not Found, 286B, 4ms]
+  √  HTTP 404
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ Example PUT Nonexistent 404
+  PUT http://127.0.0.1:49217/items/999 [404 Not Found, 286B, 3ms]
+  √  HTTP 404
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ Example DELETE Nonexistent 404
+  DELETE http://127.0.0.1:49217/items/999 [404 Not Found, 286B, 5ms]
+  √  HTTP 404
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ Example POST Invalid 400
+  POST http://127.0.0.1:49217/items [400 Bad Request, 301B, 5ms]
+  √  HTTP 400
+  √  JSON Content-Type
+  √  Описание ошибки
+
+└ Example Unknown route 404
+  GET http://127.0.0.1:49217/unknown [404 Not Found, 286B, 5ms]
+  √  HTTP 404
+  √  JSON Content-Type
+  √  Описание ошибки
+
+┌─────────────────────────┬──────────────────┬─────────────────┐
+│                         │         executed │          failed │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              iterations │                1 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│                requests │               54 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│            test-scripts │               54 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│      prerequest-scripts │                0 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              assertions │              165 │               0 │
+├─────────────────────────┴──────────────────┴─────────────────┤
+│ total run duration: 4.9s                                     │
+├──────────────────────────────────────────────────────────────┤
+│ total data received: 6.24kB (approx)                         │
+├──────────────────────────────────────────────────────────────┤
+│ average response time: 7ms [min: 2ms, max: 87ms, s.d.: 11ms] │
+└──────────────────────────────────────────────────────────────┘
