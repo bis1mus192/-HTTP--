@@ -1,0 +1,19 @@
+{
+  "name": "lab3-routing-params",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Лабораторная работа 3: вариант 8, базовый уровень",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon --watch app.js --watch data.js app.js",
+    "example": "node practical/app.js",
+    "example:dev": "nodemon --watch practical/app.js practical/app.js",
+    "test": "node --test test/api.test.js",
+    "test:restart": "node scripts/check-restart.js",
+    "evidence": "node scripts/evidence.js",
+    "report": "node scripts/build-report.js"
+  },
+  "dependencies": { "express": "5.1.0" },
+  "devDependencies": { "nodemon": "3.1.10", "playwright": "1.51.1" }
+}
