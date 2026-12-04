@@ -1,0 +1,644 @@
+{
+  "generatedAt": "2026-12-04T07:40:12.746Z",
+  "requests": 34,
+  "failures": 0,
+  "results": [
+    {
+      "name": "Все сотрудники",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/employees",
+      "expectedStatus": 200,
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "count": 3,
+        "items": [
+          {
+            "id": 1,
+            "name": "Анна Иванова",
+            "position": "Разработчик",
+            "salary": 90000,
+            "department": "Разработка"
+          },
+          {
+            "id": 2,
+            "name": "Иван Петров",
+            "position": "Тестировщик",
+            "salary": 70000,
+            "department": "Качество"
+          },
+          {
+            "id": 3,
+            "name": "Мария Соколова",
+            "position": "Аналитик",
+            "salary": 80000,
+            "department": "Аналитика"
+          }
+        ]
+      },
+      "screenshot": "screenshots/employees-all.png"
+    },
+    {
+      "name": "Сотрудник по ID",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/employees/1",
+      "expectedStatus": 200,
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "id": 1,
+        "name": "Анна Иванова",
+        "position": "Разработчик",
+        "salary": 90000,
+        "department": "Разработка"
+      },
+      "screenshot": "screenshots/employee-by-id.png"
+    },
+    {
+      "name": "Задачи сотрудника",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/employees/1/tasks",
+      "expectedStatus": 200,
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "employeeId": 1,
+        "count": 2,
+        "tasks": [
+          {
+            "id": 1,
+            "employeeId": 1,
+            "title": "Реализовать маршруты API",
+            "done": true
+          },
+          {
+            "id": 2,
+            "employeeId": 1,
+            "title": "Подготовить документацию",
+            "done": false
+          }
+        ]
+      },
+      "screenshot": "screenshots/employee-tasks.png"
+    },
+    {
+      "name": "Сотрудник без задач",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/employees/3/tasks",
+      "expectedStatus": 200,
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "employeeId": 3,
+        "count": 0,
+        "tasks": []
+      },
+      "screenshot": "screenshots/employee-empty-tasks.png"
+    },
+    {
+      "name": "Сотрудники отдела",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/departments/Разработка/employees",
+      "expectedStatus": 200,
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "department": "Разработка",
+        "count": 1,
+        "items": [
+          {
+            "id": 1,
+            "name": "Анна Иванова",
+            "position": "Разработчик",
+            "salary": 90000,
+            "department": "Разработка"
+          }
+        ]
+      },
+      "screenshot": "screenshots/department-employees.png"
+    },
+    {
+      "name": "Регистр названия отдела",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/departments/рАзРаБоТкА/employees",
+      "expectedStatus": 200,
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "department": "рАзРаБоТкА",
+        "count": 1,
+        "items": [
+          {
+            "id": 1,
+            "name": "Анна Иванова",
+            "position": "Разработчик",
+            "salary": 90000,
+            "department": "Разработка"
+          }
+        ]
+      },
+      "screenshot": "screenshots/department-case.png"
+    },
+    {
+      "name": "Отдел без сотрудников",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/departments/Продажи/employees",
+      "expectedStatus": 200,
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "department": "Продажи",
+        "count": 0,
+        "items": []
+      },
+      "screenshot": "screenshots/department-empty.png"
+    },
+    {
+      "name": "Нечисловой ID",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/employees/abc",
+      "expectedStatus": 400,
+      "status": 400,
+      "statusText": "Bad Request",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "ID должен быть положительным целым числом"
+      },
+      "screenshot": "screenshots/employee-400.png"
+    },
+    {
+      "name": "Частично числовой ID",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/employees/1abc",
+      "expectedStatus": 400,
+      "status": 400,
+      "statusText": "Bad Request",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "ID должен быть положительным целым числом"
+      },
+      "screenshot": "screenshots/employee-partial-id.png"
+    },
+    {
+      "name": "Нулевой ID",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/employees/0",
+      "expectedStatus": 400,
+      "status": 400,
+      "statusText": "Bad Request",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "ID должен быть положительным целым числом"
+      },
+      "screenshot": "screenshots/employee-zero-id.png"
+    },
+    {
+      "name": "Отрицательный ID",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/employees/-1",
+      "expectedStatus": 400,
+      "status": 400,
+      "statusText": "Bad Request",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "ID должен быть положительным целым числом"
+      },
+      "screenshot": "screenshots/employee-negative-id.png"
+    },
+    {
+      "name": "Дробный ID",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/employees/1.5",
+      "expectedStatus": 400,
+      "status": 400,
+      "statusText": "Bad Request",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "ID должен быть положительным целым числом"
+      },
+      "screenshot": "screenshots/employee-fractional-id.png"
+    },
+    {
+      "name": "Небезопасное целое",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/employees/9007199254740992",
+      "expectedStatus": 400,
+      "status": 400,
+      "statusText": "Bad Request",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "ID должен быть положительным целым числом"
+      },
+      "screenshot": "screenshots/employee-large-id.png"
+    },
+    {
+      "name": "Отсутствующий сотрудник",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/employees/999",
+      "expectedStatus": 404,
+      "status": 404,
+      "statusText": "Not Found",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Сотрудник не найден"
+      },
+      "screenshot": "screenshots/employee-404.png"
+    },
+    {
+      "name": "Нечисловой ID у задач",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/employees/abc/tasks",
+      "expectedStatus": 400,
+      "status": 400,
+      "statusText": "Bad Request",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "ID должен быть положительным целым числом"
+      },
+      "screenshot": "screenshots/tasks-400.png"
+    },
+    {
+      "name": "Задачи отсутствующего сотрудника",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/employees/999/tasks",
+      "expectedStatus": 404,
+      "status": 404,
+      "statusText": "Not Found",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Сотрудник не найден"
+      },
+      "screenshot": "screenshots/tasks-404.png"
+    },
+    {
+      "name": "Общий путь списка",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/items",
+      "expectedStatus": 200,
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "count": 3,
+        "items": [
+          {
+            "id": 1,
+            "name": "Анна Иванова",
+            "position": "Разработчик",
+            "salary": 90000,
+            "department": "Разработка"
+          },
+          {
+            "id": 2,
+            "name": "Иван Петров",
+            "position": "Тестировщик",
+            "salary": 70000,
+            "department": "Качество"
+          },
+          {
+            "id": 3,
+            "name": "Мария Соколова",
+            "position": "Аналитик",
+            "salary": 80000,
+            "department": "Аналитика"
+          }
+        ]
+      },
+      "screenshot": "screenshots/items-all.png"
+    },
+    {
+      "name": "Общий путь элемента",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/items/2",
+      "expectedStatus": 200,
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "id": 2,
+        "name": "Иван Петров",
+        "position": "Тестировщик",
+        "salary": 70000,
+        "department": "Качество"
+      },
+      "screenshot": "screenshots/item-by-id.png"
+    },
+    {
+      "name": "Общий путь задач",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/items/2/tasks",
+      "expectedStatus": 200,
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "employeeId": 2,
+        "count": 1,
+        "tasks": [
+          {
+            "id": 3,
+            "employeeId": 2,
+            "title": "Проверить ответы 400 и 404",
+            "done": false
+          }
+        ]
+      },
+      "screenshot": "screenshots/item-tasks.png"
+    },
+    {
+      "name": "Общий путь отдела",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/departments/Качество/items",
+      "expectedStatus": 200,
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "department": "Качество",
+        "count": 1,
+        "items": [
+          {
+            "id": 2,
+            "name": "Иван Петров",
+            "position": "Тестировщик",
+            "salary": 70000,
+            "department": "Качество"
+          }
+        ]
+      },
+      "screenshot": "screenshots/department-items.png"
+    },
+    {
+      "name": "Пустое название отдела",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/departments/%20/employees",
+      "expectedStatus": 400,
+      "status": 400,
+      "statusText": "Bad Request",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Название отдела не должно быть пустым"
+      },
+      "screenshot": "screenshots/department-400.png"
+    },
+    {
+      "name": "Некорректное кодирование URL",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/employees/%E0%A4%A",
+      "expectedStatus": 400,
+      "status": 400,
+      "statusText": "Bad Request",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Некорректное кодирование URL"
+      },
+      "screenshot": "screenshots/invalid-url.png"
+    },
+    {
+      "name": "Неизвестный маршрут",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/anything-else",
+      "expectedStatus": 404,
+      "status": 404,
+      "statusText": "Not Found",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Маршрут не найден"
+      },
+      "screenshot": "screenshots/unknown-route.png"
+    },
+    {
+      "name": "Отсутствующий параметр отдела",
+      "app": "individual",
+      "url": "http://127.0.0.1:63644/departments//employees",
+      "expectedStatus": 404,
+      "status": 404,
+      "statusText": "Not Found",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Маршрут не найден"
+      },
+      "screenshot": "screenshots/missing-department.png"
+    },
+    {
+      "name": "Все города",
+      "app": "practical",
+      "url": "http://127.0.0.1:63645/cities",
+      "expectedStatus": 200,
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "count": 5,
+        "cities": [
+          {
+            "id": 1,
+            "name": "Москва",
+            "population": 13000000,
+            "country": "Россия",
+            "area": 2561
+          },
+          {
+            "id": 2,
+            "name": "Санкт-Петербург",
+            "population": 5600000,
+            "country": "Россия",
+            "area": 1439
+          },
+          {
+            "id": 3,
+            "name": "Новосибирск",
+            "population": 1600000,
+            "country": "Россия",
+            "area": 505
+          },
+          {
+            "id": 4,
+            "name": "Екатеринбург",
+            "population": 1500000,
+            "country": "Россия",
+            "area": 1112
+          },
+          {
+            "id": 5,
+            "name": "Казань",
+            "population": 1250000,
+            "country": "Россия",
+            "area": 425
+          }
+        ]
+      },
+      "screenshot": "screenshots/cities-all.png"
+    },
+    {
+      "name": "Город по ID",
+      "app": "practical",
+      "url": "http://127.0.0.1:63645/cities/1",
+      "expectedStatus": 200,
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "id": 1,
+        "name": "Москва",
+        "population": 13000000,
+        "country": "Россия",
+        "area": 2561
+      },
+      "screenshot": "screenshots/city-by-id.png"
+    },
+    {
+      "name": "Площадь города",
+      "app": "practical",
+      "url": "http://127.0.0.1:63645/cities/1/area",
+      "expectedStatus": 200,
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "city": "Москва",
+        "area": 2561,
+        "unit": "км²"
+      },
+      "screenshot": "screenshots/city-area.png"
+    },
+    {
+      "name": "Города страны",
+      "app": "practical",
+      "url": "http://127.0.0.1:63645/countries/Россия/cities",
+      "expectedStatus": 200,
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "country": "Россия",
+        "count": 5,
+        "cities": [
+          {
+            "id": 1,
+            "name": "Москва",
+            "population": 13000000,
+            "country": "Россия",
+            "area": 2561
+          },
+          {
+            "id": 2,
+            "name": "Санкт-Петербург",
+            "population": 5600000,
+            "country": "Россия",
+            "area": 1439
+          },
+          {
+            "id": 3,
+            "name": "Новосибирск",
+            "population": 1600000,
+            "country": "Россия",
+            "area": 505
+          },
+          {
+            "id": 4,
+            "name": "Екатеринбург",
+            "population": 1500000,
+            "country": "Россия",
+            "area": 1112
+          },
+          {
+            "id": 5,
+            "name": "Казань",
+            "population": 1250000,
+            "country": "Россия",
+            "area": 425
+          }
+        ]
+      },
+      "screenshot": "screenshots/country-cities.png"
+    },
+    {
+      "name": "Страна без городов",
+      "app": "practical",
+      "url": "http://127.0.0.1:63645/countries/Канада/cities",
+      "expectedStatus": 200,
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "country": "Канада",
+        "count": 0,
+        "cities": []
+      },
+      "screenshot": "screenshots/country-empty.png"
+    },
+    {
+      "name": "Нечисловой ID города",
+      "app": "practical",
+      "url": "http://127.0.0.1:63645/cities/abc",
+      "expectedStatus": 400,
+      "status": 400,
+      "statusText": "Bad Request",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "ID должен быть положительным целым числом"
+      },
+      "screenshot": "screenshots/city-400.png"
+    },
+    {
+      "name": "Отсутствующий город",
+      "app": "practical",
+      "url": "http://127.0.0.1:63645/cities/999",
+      "expectedStatus": 404,
+      "status": 404,
+      "statusText": "Not Found",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Город не найден"
+      },
+      "screenshot": "screenshots/city-404.png"
+    },
+    {
+      "name": "Нечисловой ID площади",
+      "app": "practical",
+      "url": "http://127.0.0.1:63645/cities/abc/area",
+      "expectedStatus": 400,
+      "status": 400,
+      "statusText": "Bad Request",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "ID должен быть положительным целым числом"
+      },
+      "screenshot": "screenshots/area-400.png"
+    },
+    {
+      "name": "Площадь отсутствующего города",
+      "app": "practical",
+      "url": "http://127.0.0.1:63645/cities/999/area",
+      "expectedStatus": 404,
+      "status": 404,
+      "statusText": "Not Found",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Город не найден"
+      },
+      "screenshot": "screenshots/area-404.png"
+    },
+    {
+      "name": "Неизвестный маршрут примера",
+      "app": "practical",
+      "url": "http://127.0.0.1:63645/anything-else",
+      "expectedStatus": 404,
+      "status": 404,
+      "statusText": "Not Found",
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Маршрут не найден"
+      },
+      "screenshot": "screenshots/practical-404.png"
+    }
+  ]
+}
