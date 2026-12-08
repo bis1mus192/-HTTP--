@@ -1,0 +1,220 @@
+
+--- Создание таблицы городов ---
+CREATE TABLE IF NOT EXISTS cities (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    population INTEGER,
+    country TEXT DEFAULT 'Россия',
+    area REAL
+)
+Изменено строк: 0
+
+--- Очистка учебной таблицы ---
+DELETE FROM cities
+Изменено строк: 0
+
+--- Вставка 6 городов ---
+INSERT INTO cities (id, name, population, country, area) VALUES (?, ?, ?, ?, ?)
+Параметры: [[1, "Москва", 13000000, "Россия", 2561], [2, "Санкт-Петербург", 5600000, "Россия", 1439], [3, "Новосибирск", 1600000, "Россия", 505], [4, "Екатеринбург", 1500000, "Россия", 1112], [5, "Казань", 1250000, "Россия", 425], [6, "Алматы", 2000000, "Казахстан", 682]]
+Изменено строк: 6
+
+--- Все города ---
+SELECT * FROM cities
+[
+  {
+    "id": 1,
+    "name": "Москва",
+    "population": 13000000,
+    "country": "Россия",
+    "area": 2561.0
+  },
+  {
+    "id": 2,
+    "name": "Санкт-Петербург",
+    "population": 5600000,
+    "country": "Россия",
+    "area": 1439.0
+  },
+  {
+    "id": 3,
+    "name": "Новосибирск",
+    "population": 1600000,
+    "country": "Россия",
+    "area": 505.0
+  },
+  {
+    "id": 4,
+    "name": "Екатеринбург",
+    "population": 1500000,
+    "country": "Россия",
+    "area": 1112.0
+  },
+  {
+    "id": 5,
+    "name": "Казань",
+    "population": 1250000,
+    "country": "Россия",
+    "area": 425.0
+  },
+  {
+    "id": 6,
+    "name": "Алматы",
+    "population": 2000000,
+    "country": "Казахстан",
+    "area": 682.0
+  }
+]
+
+--- Население выше 1.5 млн ---
+SELECT * FROM cities WHERE population > ?
+Параметры: [1500000]
+[
+  {
+    "id": 1,
+    "name": "Москва",
+    "population": 13000000,
+    "country": "Россия",
+    "area": 2561.0
+  },
+  {
+    "id": 2,
+    "name": "Санкт-Петербург",
+    "population": 5600000,
+    "country": "Россия",
+    "area": 1439.0
+  },
+  {
+    "id": 3,
+    "name": "Новосибирск",
+    "population": 1600000,
+    "country": "Россия",
+    "area": 505.0
+  },
+  {
+    "id": 6,
+    "name": "Алматы",
+    "population": 2000000,
+    "country": "Казахстан",
+    "area": 682.0
+  }
+]
+
+--- По населению по убыванию ---
+SELECT * FROM cities ORDER BY population DESC
+[
+  {
+    "id": 1,
+    "name": "Москва",
+    "population": 13000000,
+    "country": "Россия",
+    "area": 2561.0
+  },
+  {
+    "id": 2,
+    "name": "Санкт-Петербург",
+    "population": 5600000,
+    "country": "Россия",
+    "area": 1439.0
+  },
+  {
+    "id": 6,
+    "name": "Алматы",
+    "population": 2000000,
+    "country": "Казахстан",
+    "area": 682.0
+  },
+  {
+    "id": 3,
+    "name": "Новосибирск",
+    "population": 1600000,
+    "country": "Россия",
+    "area": 505.0
+  },
+  {
+    "id": 4,
+    "name": "Екатеринбург",
+    "population": 1500000,
+    "country": "Россия",
+    "area": 1112.0
+  },
+  {
+    "id": 5,
+    "name": "Казань",
+    "population": 1250000,
+    "country": "Россия",
+    "area": 425.0
+  }
+]
+
+--- Первые 3 города по ID ---
+SELECT * FROM cities ORDER BY id LIMIT 3
+[
+  {
+    "id": 1,
+    "name": "Москва",
+    "population": 13000000,
+    "country": "Россия",
+    "area": 2561.0
+  },
+  {
+    "id": 2,
+    "name": "Санкт-Петербург",
+    "population": 5600000,
+    "country": "Россия",
+    "area": 1439.0
+  },
+  {
+    "id": 3,
+    "name": "Новосибирск",
+    "population": 1600000,
+    "country": "Россия",
+    "area": 505.0
+  }
+]
+
+--- Обновление Москвы ---
+UPDATE cities SET population = ? WHERE id = ?
+Параметры: [13500000, 1]
+Изменено строк: 1
+
+--- Удаление Алматы ---
+DELETE FROM cities WHERE id = ?
+Параметры: [6]
+Изменено строк: 1
+
+--- Статистика после изменений ---
+SELECT COUNT(*) AS total,
+       SUM(population) AS totalPopulation,
+       AVG(population) AS avgPopulation,
+       MAX(population) AS maxPopulation,
+       MIN(population) AS minPopulation
+FROM cities
+[
+  {
+    "total": 5,
+    "totalPopulation": 23450000,
+    "avgPopulation": 4690000.0,
+    "maxPopulation": 13500000,
+    "minPopulation": 1250000
+  }
+]
+
+--- Поиск по подстроке бург ---
+SELECT * FROM cities WHERE name LIKE ?
+Параметры: ["%бург%"]
+[
+  {
+    "id": 2,
+    "name": "Санкт-Петербург",
+    "population": 5600000,
+    "country": "Россия",
+    "area": 1439.0
+  },
+  {
+    "id": 4,
+    "name": "Екатеринбург",
+    "population": 1500000,
+    "country": "Россия",
+    "area": 1112.0
+  }
+]

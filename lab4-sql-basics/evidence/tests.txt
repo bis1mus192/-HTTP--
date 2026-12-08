@@ -1,0 +1,9 @@
+test_employee_crud_and_persistence (test_db.DatabaseTests.test_employee_crud_and_persistence) ... ok
+test_practical_example (test_db.DatabaseTests.test_practical_example) ... ok
+test_repeated_run_is_reproducible (test_db.DatabaseTests.test_repeated_run_is_reproducible) ... ok
+test_schema_constraints_and_parameter_binding (test_db.DatabaseTests.test_schema_constraints_and_parameter_binding) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.160s
+
+OK

@@ -1,0 +1,305 @@
+{
+  "sqlite": "3.53.1",
+  "events": [
+    {
+      "key": "create-table",
+      "title": "Создание таблицы городов",
+      "sql": "CREATE TABLE IF NOT EXISTS cities (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    name TEXT NOT NULL,\n    population INTEGER,\n    country TEXT DEFAULT 'Россия',\n    area REAL\n)",
+      "params": [],
+      "rows": [],
+      "changes": 0
+    },
+    {
+      "key": "reset",
+      "title": "Очистка учебной таблицы",
+      "sql": "DELETE FROM cities",
+      "params": [],
+      "rows": [],
+      "changes": 0
+    },
+    {
+      "key": "insert",
+      "title": "Вставка 6 городов",
+      "sql": "INSERT INTO cities (id, name, population, country, area) VALUES (?, ?, ?, ?, ?)",
+      "params": [
+        [
+          1,
+          "Москва",
+          13000000,
+          "Россия",
+          2561
+        ],
+        [
+          2,
+          "Санкт-Петербург",
+          5600000,
+          "Россия",
+          1439
+        ],
+        [
+          3,
+          "Новосибирск",
+          1600000,
+          "Россия",
+          505
+        ],
+        [
+          4,
+          "Екатеринбург",
+          1500000,
+          "Россия",
+          1112
+        ],
+        [
+          5,
+          "Казань",
+          1250000,
+          "Россия",
+          425
+        ],
+        [
+          6,
+          "Алматы",
+          2000000,
+          "Казахстан",
+          682
+        ]
+      ],
+      "rows": [],
+      "changes": 6
+    },
+    {
+      "key": "select-all",
+      "title": "Все города",
+      "sql": "SELECT * FROM cities",
+      "params": [],
+      "rows": [
+        {
+          "id": 1,
+          "name": "Москва",
+          "population": 13000000,
+          "country": "Россия",
+          "area": 2561.0
+        },
+        {
+          "id": 2,
+          "name": "Санкт-Петербург",
+          "population": 5600000,
+          "country": "Россия",
+          "area": 1439.0
+        },
+        {
+          "id": 3,
+          "name": "Новосибирск",
+          "population": 1600000,
+          "country": "Россия",
+          "area": 505.0
+        },
+        {
+          "id": 4,
+          "name": "Екатеринбург",
+          "population": 1500000,
+          "country": "Россия",
+          "area": 1112.0
+        },
+        {
+          "id": 5,
+          "name": "Казань",
+          "population": 1250000,
+          "country": "Россия",
+          "area": 425.0
+        },
+        {
+          "id": 6,
+          "name": "Алматы",
+          "population": 2000000,
+          "country": "Казахстан",
+          "area": 682.0
+        }
+      ],
+      "changes": 0
+    },
+    {
+      "key": "select-where",
+      "title": "Население выше 1.5 млн",
+      "sql": "SELECT * FROM cities WHERE population > ?",
+      "params": [
+        1500000
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "name": "Москва",
+          "population": 13000000,
+          "country": "Россия",
+          "area": 2561.0
+        },
+        {
+          "id": 2,
+          "name": "Санкт-Петербург",
+          "population": 5600000,
+          "country": "Россия",
+          "area": 1439.0
+        },
+        {
+          "id": 3,
+          "name": "Новосибирск",
+          "population": 1600000,
+          "country": "Россия",
+          "area": 505.0
+        },
+        {
+          "id": 6,
+          "name": "Алматы",
+          "population": 2000000,
+          "country": "Казахстан",
+          "area": 682.0
+        }
+      ],
+      "changes": 0
+    },
+    {
+      "key": "order-by",
+      "title": "По населению по убыванию",
+      "sql": "SELECT * FROM cities ORDER BY population DESC",
+      "params": [],
+      "rows": [
+        {
+          "id": 1,
+          "name": "Москва",
+          "population": 13000000,
+          "country": "Россия",
+          "area": 2561.0
+        },
+        {
+          "id": 2,
+          "name": "Санкт-Петербург",
+          "population": 5600000,
+          "country": "Россия",
+          "area": 1439.0
+        },
+        {
+          "id": 6,
+          "name": "Алматы",
+          "population": 2000000,
+          "country": "Казахстан",
+          "area": 682.0
+        },
+        {
+          "id": 3,
+          "name": "Новосибирск",
+          "population": 1600000,
+          "country": "Россия",
+          "area": 505.0
+        },
+        {
+          "id": 4,
+          "name": "Екатеринбург",
+          "population": 1500000,
+          "country": "Россия",
+          "area": 1112.0
+        },
+        {
+          "id": 5,
+          "name": "Казань",
+          "population": 1250000,
+          "country": "Россия",
+          "area": 425.0
+        }
+      ],
+      "changes": 0
+    },
+    {
+      "key": "limit",
+      "title": "Первые 3 города по ID",
+      "sql": "SELECT * FROM cities ORDER BY id LIMIT 3",
+      "params": [],
+      "rows": [
+        {
+          "id": 1,
+          "name": "Москва",
+          "population": 13000000,
+          "country": "Россия",
+          "area": 2561.0
+        },
+        {
+          "id": 2,
+          "name": "Санкт-Петербург",
+          "population": 5600000,
+          "country": "Россия",
+          "area": 1439.0
+        },
+        {
+          "id": 3,
+          "name": "Новосибирск",
+          "population": 1600000,
+          "country": "Россия",
+          "area": 505.0
+        }
+      ],
+      "changes": 0
+    },
+    {
+      "key": "update",
+      "title": "Обновление Москвы",
+      "sql": "UPDATE cities SET population = ? WHERE id = ?",
+      "params": [
+        13500000,
+        1
+      ],
+      "rows": [],
+      "changes": 1
+    },
+    {
+      "key": "delete",
+      "title": "Удаление Алматы",
+      "sql": "DELETE FROM cities WHERE id = ?",
+      "params": [
+        6
+      ],
+      "rows": [],
+      "changes": 1
+    },
+    {
+      "key": "aggregate",
+      "title": "Статистика после изменений",
+      "sql": "SELECT COUNT(*) AS total,\n       SUM(population) AS totalPopulation,\n       AVG(population) AS avgPopulation,\n       MAX(population) AS maxPopulation,\n       MIN(population) AS minPopulation\nFROM cities",
+      "params": [],
+      "rows": [
+        {
+          "total": 5,
+          "totalPopulation": 23450000,
+          "avgPopulation": 4690000.0,
+          "maxPopulation": 13500000,
+          "minPopulation": 1250000
+        }
+      ],
+      "changes": 0
+    },
+    {
+      "key": "search",
+      "title": "Поиск по подстроке бург",
+      "sql": "SELECT * FROM cities WHERE name LIKE ?",
+      "params": [
+        "%бург%"
+      ],
+      "rows": [
+        {
+          "id": 2,
+          "name": "Санкт-Петербург",
+          "population": 5600000,
+          "country": "Россия",
+          "area": 1439.0
+        },
+        {
+          "id": 4,
+          "name": "Екатеринбург",
+          "population": 1500000,
+          "country": "Россия",
+          "area": 1112.0
+        }
+      ],
+      "changes": 0
+    }
+  ]
+}

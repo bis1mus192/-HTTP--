@@ -1,0 +1,227 @@
+{
+  "sqlite": "3.53.1",
+  "events": [
+    {
+      "key": "create-table",
+      "title": "Создание таблицы",
+      "sql": "CREATE TABLE IF NOT EXISTS employees (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    name TEXT NOT NULL,\n    position TEXT NOT NULL,\n    salary INTEGER NOT NULL CHECK (salary >= 0)\n);\n",
+      "params": [],
+      "rows": [],
+      "changes": 0
+    },
+    {
+      "key": "reset",
+      "title": "Очистка учебной таблицы",
+      "sql": "DELETE FROM employees",
+      "params": [],
+      "rows": [],
+      "changes": 0
+    },
+    {
+      "key": "insert",
+      "title": "Вставка 6 сотрудников",
+      "sql": "INSERT INTO employees (id, name, position, salary) VALUES (?, ?, ?, ?)",
+      "params": [
+        [
+          1,
+          "Анна Иванова",
+          "Разработчик",
+          90000
+        ],
+        [
+          2,
+          "Иван Петров",
+          "Тестировщик",
+          70000
+        ],
+        [
+          3,
+          "Мария Соколова",
+          "Аналитик",
+          80000
+        ],
+        [
+          4,
+          "Алексей Смирнов",
+          "Разработчик",
+          100000
+        ],
+        [
+          5,
+          "Елена Кузнецова",
+          "Дизайнер",
+          75000
+        ],
+        [
+          6,
+          "Дмитрий Волков",
+          "Стажёр",
+          45000
+        ]
+      ],
+      "rows": [],
+      "changes": 6
+    },
+    {
+      "key": "select-all",
+      "title": "Все сотрудники",
+      "sql": "SELECT * FROM employees",
+      "params": [],
+      "rows": [
+        {
+          "id": 1,
+          "name": "Анна Иванова",
+          "position": "Разработчик",
+          "salary": 90000
+        },
+        {
+          "id": 2,
+          "name": "Иван Петров",
+          "position": "Тестировщик",
+          "salary": 70000
+        },
+        {
+          "id": 3,
+          "name": "Мария Соколова",
+          "position": "Аналитик",
+          "salary": 80000
+        },
+        {
+          "id": 4,
+          "name": "Алексей Смирнов",
+          "position": "Разработчик",
+          "salary": 100000
+        },
+        {
+          "id": 5,
+          "name": "Елена Кузнецова",
+          "position": "Дизайнер",
+          "salary": 75000
+        },
+        {
+          "id": 6,
+          "name": "Дмитрий Волков",
+          "position": "Стажёр",
+          "salary": 45000
+        }
+      ],
+      "changes": 0
+    },
+    {
+      "key": "select-where",
+      "title": "Зарплата выше 75000 руб.",
+      "sql": "SELECT * FROM employees WHERE salary > ?",
+      "params": [
+        75000
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "name": "Анна Иванова",
+          "position": "Разработчик",
+          "salary": 90000
+        },
+        {
+          "id": 3,
+          "name": "Мария Соколова",
+          "position": "Аналитик",
+          "salary": 80000
+        },
+        {
+          "id": 4,
+          "name": "Алексей Смирнов",
+          "position": "Разработчик",
+          "salary": 100000
+        }
+      ],
+      "changes": 0
+    },
+    {
+      "key": "update",
+      "title": "Обновление сотрудника id=1",
+      "sql": "UPDATE employees SET salary = ? WHERE id = ?",
+      "params": [
+        95000,
+        1
+      ],
+      "rows": [],
+      "changes": 1
+    },
+    {
+      "key": "update-check",
+      "title": "Проверка обновления",
+      "sql": "SELECT * FROM employees WHERE id = ?",
+      "params": [
+        1
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "name": "Анна Иванова",
+          "position": "Разработчик",
+          "salary": 95000
+        }
+      ],
+      "changes": 0
+    },
+    {
+      "key": "delete",
+      "title": "Удаление сотрудника id=6",
+      "sql": "DELETE FROM employees WHERE id = ?",
+      "params": [
+        6
+      ],
+      "rows": [],
+      "changes": 1
+    },
+    {
+      "key": "delete-check",
+      "title": "Проверка удаления",
+      "sql": "SELECT * FROM employees WHERE id = ?",
+      "params": [
+        6
+      ],
+      "rows": [],
+      "changes": 0
+    },
+    {
+      "key": "persisted",
+      "title": "После повторного открытия БД",
+      "sql": "SELECT * FROM employees",
+      "params": [],
+      "rows": [
+        {
+          "id": 1,
+          "name": "Анна Иванова",
+          "position": "Разработчик",
+          "salary": 95000
+        },
+        {
+          "id": 2,
+          "name": "Иван Петров",
+          "position": "Тестировщик",
+          "salary": 70000
+        },
+        {
+          "id": 3,
+          "name": "Мария Соколова",
+          "position": "Аналитик",
+          "salary": 80000
+        },
+        {
+          "id": 4,
+          "name": "Алексей Смирнов",
+          "position": "Разработчик",
+          "salary": 100000
+        },
+        {
+          "id": 5,
+          "name": "Елена Кузнецова",
+          "position": "Дизайнер",
+          "salary": 75000
+        }
+      ],
+      "changes": 0
+    }
+  ]
+}

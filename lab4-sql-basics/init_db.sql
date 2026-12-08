@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS employees (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    position TEXT NOT NULL,
+    salary INTEGER NOT NULL CHECK (salary >= 0)
+);
